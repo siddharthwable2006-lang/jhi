@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081727">
+<title>SMART POLE GUARD | Engineering Circuit Visualization</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="identity">
+    <div class="emblem">SPG</div>
+    <div><div class="kicker">UTILITY INFRASTRUCTURE · PROTOTYPE PRESENTATION</div>
+      <h1>SMART POLE <span>GUARD</span></h1>
+      <p>Autonomous Utility Pole Tilt &amp; Conductor Sag Monitoring System</p>
+    </div>
+  </div>
+  <div class="top-right"><span class="live-dot"></span> ENGINEERING VIEW <b>LOW-VOLTAGE DC</b></div>
+</header>
+
+<main>
+<section class="intro">
+  <div><div class="kicker">SYSTEM ARCHITECTURE / REVISION 01</div>
+    <h2>Complete circuit connection map</h2>
+    <p>Reference-based wiring layout with ESP32 GPIO mapping, power distribution and sensor signal paths.</p>
+  </div>
+  <div class="notice"><strong>Prototype demonstration</strong><br>Illustrative circuit visualization · Not a PCB layout</div>
+</section>
+
+<section class="toolbar">
+  <div class="legend">
+    <span><i class="swatch solar"></i>Solar / battery path</span>
+    <span><i class="swatch five"></i>5V rail</span>
+    <span><i class="swatch three"></i>3.3V rail</span>
+    <span><i class="swatch gnd"></i>Common GND</span>
+    <span><i class="swatch data"></i>Sensor signal / bus</span>
+  </div>
+  <div class="actions">
+    <button id="showAll" class="secondary active">All connections</button>
+    <button id="powerOnly" class="secondary">Power path</button>
+    <button id="signalOnly" class="secondary">Signal path</button>
+    <button id="printBtn" class="primary">Print / Present</button>
+  </div>
+</section>
+
+<section class="circuit-panel">
+  <div class="panel-title">
+    <div><span class="section-no">01</span><h3>System-level wiring diagram</h3></div>
+    <span class="micro">SELECT A MODULE TO VIEW ITS PIN DETAILS</span>
+  </div>
+  <div class="svg-scroll">
+  <svg id="circuit" viewBox="0 0 1500 930" role="img" aria-label="Smart Pole Guard exact module connection map">
+    <defs>
+      <marker id="arrRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#ff777e"/></marker>
+      <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#53c9e8"/></marker>
+      <filter id="softGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <rect class="diagram-bg" x="0" y="0" width="1500" height="930" rx="14"/>
+    <g class="gridlines"></g>
+
+    <!-- POWER STAGE -->
+    <text class="zone-label" x="34" y="38">A · SOLAR CHARGING &amp; POWER REGULATION</text>
+    <g class="wire power-path" data-kind="power">
+      <path d="M180 140 H230"/><path d="M400 140 H455"/><path d="M635 140 H690"/><path d="M875 140 H940"/>
+      <path d="M1040 140 H1090 V220 H1215"/>
+      <path d="M1215 270 H1090 V825 H1215"/>
+    </g>
+    <g class="wire ground-path" data-kind="power">
+      <path d="M180 180 H230"/><path d="M400 180 H455"/><path d="M635 180 H690"/><path d="M875 180 H940"/>
+      <path d="M1040 180 H1110 V825 H1215"/>
+    </g>
+    <g class="module" data-module="solar" tabindex="0">
+      <rect x="30" y="82" width="150" height="132" rx="12"/>
+      <text class="module-title" x="105" y="111">SOLAR PANEL</text><text x="105" y="136">12V · 10–15W</text>
+      <g transform="translate(66 148)"><path class="panel-art" d="M0 0 L76 0 L65 40 L-10 40 Z"/><path class="panel-grid" d="M-3 10 H73 M-6 22 H70 M-8 33 H67 M16 0 L7 40 M39 0 L31 40 M60 0 L54 40"/></g>
+      <text class="small" x="105" y="203">PV + / PV −</text>
+    </g>
+    <g class="module" data-module="charger" tabindex="0">
+      <rect x="230" y="82" width="170" height="132" rx="12"/>
+      <text class="module-title" x="315" y="111">3S SOLAR CHARGE</text><text class="module-title" x="315" y="130">CONTROLLER</text>
+      <rect class="screen" x="263" y="143" width="104" height="39" rx="5"/><text class="screen-text" x="315" y="168">12.6V CC/CV</text>
+      <text class="small" x="315" y="201">SOLAR · BATTERY</text>
+    </g>
+    <g class="module" data-module="battery" tabindex="0">
+      <rect x="455" y="82" width="180" height="132" rx="12"/>
+      <text class="module-title" x="545" y="111">3S LI-ION PACK</text><text x="545" y="135">11.1V nominal</text><text x="545" y="155">12.6V maximum</text>
+      <rect class="battery" x="493" y="166" width="104" height="25" rx="5"/><rect class="battery-cap" x="597" y="173" width="7" height="11"/>
+      <text class="small" x="545" y="205">Protected pack / 3S BMS</text>
+    </g>
+    <g class="module" data-module="buck" tabindex="0">
+      <rect x="690" y="82" width="185" height="132" rx="12"/>
+      <text class="module-title" x="782" y="111">LM2596 BUCK</text><text x="782" y="135">12.6V → regulated 5V</text>
+      <rect class="board" x="733" y="148" width="99" height="43" rx="5"/><circle class="inductor" cx="782" cy="169" r="14"/>
+      <text class="small" x="782" y="205">IN+ / IN− · OUT+ / OUT−</text>
+    </g>
+    <g class="module" data-module="esp32" tabindex="0">
+      <rect class="esp-outer" x="940" y="82" width="100" height="132" rx="12"/>
+      <text class="module-title" x="990" y="111">ESP32</text><text x="990" y="132">DEVKIT V1</text>
+      <rect class="esp-chip" x="963" y="145" width="54" height="48" rx="5"/><text class="tiny" x="990" y="173">WROOM</text>
+      <text class="small" x="990" y="205">5V / VIN</text>
+    </g>
+    <text class="rail-label red-text" x="195" y="128">PV</text><text class="rail-label red-text" x="415" y="128">CHARGE</text>
+    <text class="rail-label red-text" x="650" y="128">12.6V DC</text><text class="rail-label red-text" x="895" y="128">5V INPUT</text>
+    <text class="rail-label" x="1105" y="207">5V DISTRIBUTION RAIL</text>
+
+    <!-- ESP32 CENTER AND SIGNAL BUS -->
+    <text class="zone-label" x="34" y="270">B · SENSOR, IDENTIFICATION &amp; ALERT CONNECTIONS</text>
+    <g class="module esp-large" data-module="esp32" tabindex="0">
+      <rect x="625" y="325" width="250" height="485" rx="18"/>
+      <rect class="esp-chip" x="675" y="375" width="150" height="120" rx="8"/>
+      <text class="module-title" x="750" y="350">ESP32 DEVKIT V1</text><text class="tiny" x="750" y="442">ESP-WROOM-32</text>
+      <text class="small" x="750" y="520">3V3 LOGIC · COMMON GND</text>
+      <line class="pin-sep" x1="650" y1="545" x2="850" y2="545"/>
+      <text class="pin-list" x="750" y="575">GPIO 21 / 22 · I²C</text>
+      <text class="pin-list" x="750" y="605">GPIO 34 · ANALOG IN</text>
+      <text class="pin-list" x="750" y="635">GPIO 4 · 1-WIRE</text>
+      <text class="pin-list" x="750" y="665">GPIO 27 / 26 · ULTRASONIC</text>
+      <text class="pin-list" x="750" y="695">GPIO 17 / 18 / 23 / 19 / 16 · SPI</text>
+      <text class="pin-list" x="750" y="725">GPIO 25 · BUZZER DRIVER</text>
+      <text class="small" x="750" y="775">5V/VIN ← LM2596 OUT+</text>
+    </g>
+
+    <!-- Sensor modules -->
+    <g class="module" data-module="mpu" tabindex="0">
+      <rect x="35" y="310" width="245" height="125" rx="12"/>
+      <text class="module-title" x="157" y="340">MPU6050</text><text x="157" y="363">Tilt &amp; gyroscope</text>
+      <text class="pin-list" x="157" y="391">VCC 3V3 · GND GND</text><text class="pin-list" x="157" y="414">SDA GPIO21 · SCL GPIO22</text>
+    </g>
+    <g class="module" data-module="acs" tabindex="0">
+      <rect x="35" y="485" width="245" height="125" rx="12"/>
+      <text class="module-title" x="157" y="515">ACS712</text><text x="157" y="538">Current / load monitor</text>
+      <text class="pin-list" x="157" y="566">VCC 5V · GND GND</text><text class="pin-list" x="157" y="589">OUT → GPIO34 via divider</text>
+    </g>
+    <g class="module" data-module="ds" tabindex="0">
+      <rect x="35" y="660" width="245" height="125" rx="12"/>
+      <text class="module-title" x="157" y="690">DS18B20</text><text x="157" y="713">Temperature sensor</text>
+      <text class="pin-list" x="157" y="741">VDD 3V3 · GND GND</text><text class="pin-list" x="157" y="764">DATA GPIO4 + 4.7kΩ pull-up</text>
+    </g>
+    <g class="module" data-module="sonar" tabindex="0">
+      <rect x="1220" y="310" width="245" height="125" rx="12"/>
+      <text class="module-title" x="1342" y="340">HC-SR04</text><text x="1342" y="363">Ultrasonic distance sensor</text>
+      <text class="pin-list" x="1342" y="391">VCC 5V · GND GND</text><text class="pin-list" x="1342" y="414">TRIG 27 · ECHO 26 via divider</text>
+    </g>
+    <g class="module" data-module="rfid" tabindex="0">
+      <rect x="1220" y="485" width="245" height="145" rx="12"/>
+      <text class="module-title" x="1342" y="515">RC522 RFID</text><text x="1342" y="538">Pole identification reader</text>
+      <text class="pin-list" x="1342" y="566">3V3 · GND · SS GPIO17</text><text class="pin-list" x="1342" y="589">SCK18 · MOSI23 · MISO19</text><text class="pin-list" x="1342" y="612">RST GPIO16</text>
+    </g>
+    <g class="module" data-module="buzzer" tabindex="0">
+      <rect x="1220" y="680" width="245" height="125" rx="12"/>
+      <text class="module-title" x="1342" y="710">5V ACTIVE BUZZER</text><text x="1342" y="733">Acoustic warning output</text>
+      <text class="pin-list" x="1342" y="761">GPIO25 → transistor driver IN</text><text class="pin-list" x="1342" y="784">Buzzer +5V · driver GND</text>
+    </g>
+
+    <!-- Signal wires -->
+    <g class="wire signal-path" data-kind="signal">
+      <path d="M280 370 H450 V585 H625"/><path d="M280 405 H475 V610 H625"/>
+      <path d="M280 545 H500 V635 H625"/>
+      <path d="M280 735 H525 V665 H625"/>
+      <path d="M1220 370 H1110 V695 H875"/><path d="M1220 405 H1085 V665 H875"/>
+      <path d="M1220 555 H1135 V725 H875"/><path d="M1220 585 H1160 V750 H875"/>
+      <path d="M1220 612 H1185 V775 H875"/>
+      <path d="M1220 760 H1090 V795 H875"/>
+    </g>
+    <!-- 3V3 and 5V distribution -->
+    <g class="wire five-path" data-kind="power">
+      <path d="M1090 220 H300 V510 H280"/><path d="M1090 220 H1190 V350 H1220"/>
+      <path d="M1090 220 H1170 V720 H1220"/>
+    </g>
+    <g class="wire three-path" data-kind="power">
+      <path d="M1110 245 H300 V330 H280"/><path d="M1110 245 H1190 V520 H1220"/>
+      <path d="M1110 245 H570 V700 H280"/>
+    </g>
+    <g class="wire ground-path" data-kind="power">
+      <path d="M1110 825 H300 V425 H280"/><path d="M1110 825 H1190 V425 H1220"/>
+      <path d="M1110 825 H1190 V620 H1220"/><path d="M1110 825 H1190 V800 H1220"/>
+    </g>
+    <g class="wire-labels">
+      <text x="330" y="300">I²C SDA / SCL</text><text x="365" y="480">ACS712 ANALOG</text>
+      <text x="365" y="650">1-WIRE DATA</text><text x="1080" y="300">5V / ECHO</text>
+      <text x="1090" y="460">SPI BUS</text><text x="1080" y="650">BUZZER CONTROL</text>
+      <text x="1090" y="235" class="rail-label">3V3 DISTRIBUTION</text>
+    </g>
+    <text class="bottom-note" x="35" y="885">NOTE: Signal paths are schematic routing guides. Exact terminal-to-GPIO assignments are listed in the connection schedule below.</text>
+    <text class="bottom-note" x="35" y="906">All low-voltage module grounds return to the common DC ground. Never connect this educational prototype to energized utility conductors.</text>
+  </svg>
+  </div>
+  <div class="module-detail" id="moduleDetail">
+    <div><span class="kicker">MODULE DETAIL</span><h4 id="detailTitle">Select a component</h4><p id="detailText">Select any module in the diagram to inspect its supply, pin mapping and function.</p></div>
+    <div class="detail-pins" id="detailPins">Component details will appear here.</div>
+  </div>
+</section>
+
+<section class="lower">
+  <article class="panel">
+    <div class="panel-head"><span class="section-no">02</span><div><h3>Exact pin-to-pin connection schedule</h3><p>GPIO assignments transcribed from the supplied circuit reference.</p></div></div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Module</th><th>Module terminal</th><th>Connect to</th><th>Supply / note</th></tr></thead>
+      <tbody>
+        <tr><td>MPU6050</td><td>VCC · GND · SDA · SCL</td><td>ESP32 3V3 · GND · GPIO21 · GPIO22</td><td>3.3V I²C</td></tr>
+        <tr><td>ACS712</td><td>VCC · GND · OUT</td><td>5V · GND · GPIO34</td><td>OUT through 12kΩ series / 20kΩ to GND divider as drawn</td></tr>
+        <tr><td>DS18B20</td><td>VDD · GND · DATA</td><td>ESP32 3V3 · GND · GPIO4</td><td>4.7kΩ pull-up from DATA to 3V3</td></tr>
+        <tr><td>HC-SR04</td><td>VCC · GND · TRIG · ECHO</td><td>5V · GND · GPIO27 · GPIO26</td><td>ECHO via level divider; see safety note</td></tr>
+        <tr><td>RC522</td><td>3.3V · GND · SDA/SS · SCK · MOSI · MISO · RST</td><td>3V3 · GND · GPIO17 · GPIO18 · GPIO23 · GPIO19 · GPIO16</td><td>3.3V SPI</td></tr>
+        <tr><td>Buzzer driver</td><td>Driver IN · buzzer + · driver GND</td><td>GPIO25 · 5V · common GND</td><td>Use transistor driver; buzzer not directly from GPIO</td></tr>
+        <tr><td>LM2596</td><td>IN+ · IN− · OUT+ · OUT−</td><td>Battery + · common GND · ESP32 VIN/5V + 5V rail · common GND</td><td>Set and verify 5.0V before connection</td></tr>
+      </tbody>
+    </table></div>
+  </article>
+
+  <article class="panel sequence">
+    <div class="panel-head"><span class="section-no">03</span><div><h3>How the system works</h3><p>Walk through the operating sequence during your presentation.</p></div></div>
+    <div class="steps" id="steps">
+      <button class="step active" data-step="0"><b>01</b><span><strong>Solar harvesting</strong><small>PV panel supplies the 3S charge controller.</small></span></button>
+      <button class="step" data-step="1"><b>02</b><span><strong>Battery charging &amp; storage</strong><small>3S Li-ion pack stores energy at 11.1V nominal.</small></span></button>
+      <button class="step" data-step="2"><b>03</b><span><strong>Voltage regulation</strong><small>LM2596 converts the battery-side DC to regulated 5V.</small></span></button>
+      <button class="step" data-step="3"><b>04</b><span><strong>ESP32 sensor acquisition</strong><small>ESP32 reads tilt, distance, temperature, current and RFID.</small></span></button>
+      <button class="step" data-step="4"><b>05</b><span><strong>Decision &amp; alert</strong><small>Firmware evaluates thresholds and drives the buzzer through a transistor.</small></span></button>
+    </div>
+    <div class="step-explain" id="stepExplain">The solar panel feeds the solar input of a controller suitable for a 3S Li-ion battery. The controller manages charging.</div>
+  </article>
+</section>
+
+<section class="safety">
+  <div class="safety-icon">!</div>
+  <div><strong>Engineering verification before a live demonstration</strong>
+    <p>The reference drawing shows a 1kΩ / 2.2kΩ HC-SR04 ECHO divider. At 5V this can place about 3.44V on the ESP32 input. Use a divider that keeps ECHO at or below 3.3V (for example 1kΩ series and 1.8kΩ to GND). Confirm the ACS712 divider orientation and measured ADC voltage. Confirm the charge controller is a 3S Li-ion 12.6V CC/CV type and that the pack has a correctly rated 3S BMS. Never connect this prototype to live mains or utility conductors.</p>
+  </div>
+</section>
+<footer><span>SMART POLE GUARD · TECHNICAL PRESENTATION VIEW</span><span>Based on the supplied circuit reference · Verify hardware before energizing</span></footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
